@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>My Monolith To-Do App</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: auto; padding: 20px; }
+        .todo-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #ccc; }
+        .todo-item a { color: red; text-decoration: none; }
+        form { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>📝 To-Do List</h1>
+
+    <div>
+        {% for todo in todos %}
+            <div class="todo-item">
+                <span>{{ todo.task }}</span>
+                <a href="{{ url_for('delete_todo', todo_id=todo.id) }}">ลบ</a>
+            </div>
+        {% endfor %}
+    </div>
+
+    <hr>
+
+    <form action="{{ url_for('add_todo') }}" method="POST">
+        <h2>เพิ่มรายการใหม่</h2>
+        <input type="text" name="task" size="40" placeholder="ใส่สิ่งที่ต้องทำ...">
+        <button type="submit">เพิ่ม</button>
+    </form>
+
+</body>
+</html>
